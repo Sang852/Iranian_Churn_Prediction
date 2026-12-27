@@ -1,0 +1,4 @@
+charge_group,n_customers,n_churn,n_missed,n_false_alarm,recall
+0,307,70,13,46,0.814
+1,114,11,6,0,0.455
+2-10,149,8,4,0,0.5

@@ -1,0 +1,5 @@
+tenure_group,n_customers,n_churn,n_missed,n_false_alarm,recall
+1-12,18,11,4,0,0.636
+13-24,72,2,2,6,0.0
+25-36,262,45,7,25,0.844
+37-48,218,31,10,15,0.677

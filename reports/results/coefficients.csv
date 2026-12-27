@@ -1,0 +1,16 @@
+feature,coefficient,odds_ratio
+Frequency of use,-3.119,0.044
+Age Group_1,-2.43,0.088
+Age Group_5,-1.802,0.165
+Frequency of SMS,-1.726,0.178
+Charge Amount,-0.879,0.415
+Distinct Called Numbers,-0.255,0.775
+Subscription Length,-0.166,0.847
+Tariff Plan,0.228,1.256
+Age Group_3,0.317,1.374
+Status,0.351,1.42
+Age Group_4,0.353,1.423
+Age Group_2,0.411,1.508
+Complains,1.042,2.835
+Call Failure,1.072,2.922
+Seconds of Use,1.802,6.062

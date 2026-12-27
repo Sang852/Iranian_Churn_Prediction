@@ -1,0 +1,868 @@
+{
+  "n_customers": 2280,
+  "n_churn": 357,
+  "churn_rate": 0.1566,
+  "variables": [
+    {
+      "name": "Complains",
+      "kind": "discrete",
+      "groups": [
+        {
+          "value": 0,
+          "n": 2098,
+          "n_churn": 209,
+          "churn_rate": 0.0996
+        },
+        {
+          "value": 1,
+          "n": 182,
+          "n_churn": 148,
+          "churn_rate": 0.8132
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Status",
+      "kind": "discrete",
+      "groups": [
+        {
+          "value": 1,
+          "n": 1734,
+          "n_churn": 98,
+          "churn_rate": 0.0565
+        },
+        {
+          "value": 2,
+          "n": 546,
+          "n_churn": 259,
+          "churn_rate": 0.4744
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Tariff Plan",
+      "kind": "discrete",
+      "groups": [
+        {
+          "value": 1,
+          "n": 2102,
+          "n_churn": 353,
+          "churn_rate": 0.1679
+        },
+        {
+          "value": 2,
+          "n": 178,
+          "n_churn": 4,
+          "churn_rate": 0.0225
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Charge Amount",
+      "kind": "discrete",
+      "groups": [
+        {
+          "value": 0,
+          "n": 1268,
+          "n_churn": 304,
+          "churn_rate": 0.2397
+        },
+        {
+          "value": 1,
+          "n": 445,
+          "n_churn": 31,
+          "churn_rate": 0.0697
+        },
+        {
+          "value": 2,
+          "n": 287,
+          "n_churn": 17,
+          "churn_rate": 0.0592
+        },
+        {
+          "value": 3,
+          "n": 153,
+          "n_churn": 5,
+          "churn_rate": 0.0327
+        },
+        {
+          "value": 4,
+          "n": 56,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 5,
+          "n": 23,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 6,
+          "n": 9,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 7,
+          "n": 8,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 8,
+          "n": 15,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 9,
+          "n": 11,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 10,
+          "n": 5,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Age Group",
+      "kind": "discrete",
+      "groups": [
+        {
+          "value": 1,
+          "n": 89,
+          "n_churn": 0,
+          "churn_rate": 0.0
+        },
+        {
+          "value": 2,
+          "n": 749,
+          "n_churn": 129,
+          "churn_rate": 0.1722
+        },
+        {
+          "value": 3,
+          "n": 1015,
+          "n_churn": 168,
+          "churn_rate": 0.1655
+        },
+        {
+          "value": 4,
+          "n": 298,
+          "n_churn": 58,
+          "churn_rate": 0.1946
+        },
+        {
+          "value": 5,
+          "n": 129,
+          "n_churn": 2,
+          "churn_rate": 0.0155
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Seconds of Use",
+      "kind": "continuous",
+      "median_stay": 3610.0,
+      "median_churn": 1228.0,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 2000.0,
+          "n_stay": 527,
+          "n_churn": 242,
+          "share_stay": 0.2741,
+          "share_churn": 0.6779
+        },
+        {
+          "low": 2000.0,
+          "high": 4000.0,
+          "n_stay": 497,
+          "n_churn": 84,
+          "share_stay": 0.2585,
+          "share_churn": 0.2353
+        },
+        {
+          "low": 4000.0,
+          "high": 6000.0,
+          "n_stay": 236,
+          "n_churn": 28,
+          "share_stay": 0.1227,
+          "share_churn": 0.0784
+        },
+        {
+          "low": 6000.0,
+          "high": 8000.0,
+          "n_stay": 276,
+          "n_churn": 3,
+          "share_stay": 0.1435,
+          "share_churn": 0.0084
+        },
+        {
+          "low": 8000.0,
+          "high": 10000.0,
+          "n_stay": 103,
+          "n_churn": 0,
+          "share_stay": 0.0536,
+          "share_churn": 0.0
+        },
+        {
+          "low": 10000.0,
+          "high": 12000.0,
+          "n_stay": 83,
+          "n_churn": 0,
+          "share_stay": 0.0432,
+          "share_churn": 0.0
+        },
+        {
+          "low": 12000.0,
+          "high": 14000.0,
+          "n_stay": 42,
+          "n_churn": 0,
+          "share_stay": 0.0218,
+          "share_churn": 0.0
+        },
+        {
+          "low": 14000.0,
+          "high": 16000.0,
+          "n_stay": 123,
+          "n_churn": 0,
+          "share_stay": 0.064,
+          "share_churn": 0.0
+        },
+        {
+          "low": 16000.0,
+          "high": 18000.0,
+          "n_stay": 36,
+          "n_churn": 0,
+          "share_stay": 0.0187,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Frequency of use",
+      "kind": "continuous",
+      "median_stay": 64.0,
+      "median_churn": 27.0,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 25.0,
+          "n_stay": 321,
+          "n_churn": 172,
+          "share_stay": 0.1669,
+          "share_churn": 0.4818
+        },
+        {
+          "low": 25.0,
+          "high": 50.0,
+          "n_stay": 438,
+          "n_churn": 114,
+          "share_stay": 0.2278,
+          "share_churn": 0.3193
+        },
+        {
+          "low": 50.0,
+          "high": 75.0,
+          "n_stay": 344,
+          "n_churn": 40,
+          "share_stay": 0.1789,
+          "share_churn": 0.112
+        },
+        {
+          "low": 75.0,
+          "high": 100.0,
+          "n_stay": 292,
+          "n_churn": 30,
+          "share_stay": 0.1518,
+          "share_churn": 0.084
+        },
+        {
+          "low": 100.0,
+          "high": 125.0,
+          "n_stay": 139,
+          "n_churn": 1,
+          "share_stay": 0.0723,
+          "share_churn": 0.0028
+        },
+        {
+          "low": 125.0,
+          "high": 150.0,
+          "n_stay": 101,
+          "n_churn": 0,
+          "share_stay": 0.0525,
+          "share_churn": 0.0
+        },
+        {
+          "low": 150.0,
+          "high": 175.0,
+          "n_stay": 122,
+          "n_churn": 0,
+          "share_stay": 0.0634,
+          "share_churn": 0.0
+        },
+        {
+          "low": 175.0,
+          "high": 200.0,
+          "n_stay": 68,
+          "n_churn": 0,
+          "share_stay": 0.0354,
+          "share_churn": 0.0
+        },
+        {
+          "low": 200.0,
+          "high": 225.0,
+          "n_stay": 22,
+          "n_churn": 0,
+          "share_stay": 0.0114,
+          "share_churn": 0.0
+        },
+        {
+          "low": 225.0,
+          "high": 250.0,
+          "n_stay": 71,
+          "n_churn": 0,
+          "share_stay": 0.0369,
+          "share_churn": 0.0
+        },
+        {
+          "low": 250.0,
+          "high": 275.0,
+          "n_stay": 5,
+          "n_churn": 0,
+          "share_stay": 0.0026,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Frequency of SMS",
+      "kind": "continuous",
+      "median_stay": 26.0,
+      "median_churn": 9.0,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 50.0,
+          "n_stay": 1215,
+          "n_churn": 343,
+          "share_stay": 0.6318,
+          "share_churn": 0.9608
+        },
+        {
+          "low": 50.0,
+          "high": 100.0,
+          "n_stay": 170,
+          "n_churn": 11,
+          "share_stay": 0.0884,
+          "share_churn": 0.0308
+        },
+        {
+          "low": 100.0,
+          "high": 150.0,
+          "n_stay": 95,
+          "n_churn": 0,
+          "share_stay": 0.0494,
+          "share_churn": 0.0
+        },
+        {
+          "low": 150.0,
+          "high": 200.0,
+          "n_stay": 146,
+          "n_churn": 1,
+          "share_stay": 0.0759,
+          "share_churn": 0.0028
+        },
+        {
+          "low": 200.0,
+          "high": 250.0,
+          "n_stay": 77,
+          "n_churn": 2,
+          "share_stay": 0.04,
+          "share_churn": 0.0056
+        },
+        {
+          "low": 250.0,
+          "high": 300.0,
+          "n_stay": 64,
+          "n_churn": 0,
+          "share_stay": 0.0333,
+          "share_churn": 0.0
+        },
+        {
+          "low": 300.0,
+          "high": 350.0,
+          "n_stay": 30,
+          "n_churn": 0,
+          "share_stay": 0.0156,
+          "share_churn": 0.0
+        },
+        {
+          "low": 350.0,
+          "high": 400.0,
+          "n_stay": 71,
+          "n_churn": 0,
+          "share_stay": 0.0369,
+          "share_churn": 0.0
+        },
+        {
+          "low": 400.0,
+          "high": 450.0,
+          "n_stay": 7,
+          "n_churn": 0,
+          "share_stay": 0.0036,
+          "share_churn": 0.0
+        },
+        {
+          "low": 450.0,
+          "high": 500.0,
+          "n_stay": 41,
+          "n_churn": 0,
+          "share_stay": 0.0213,
+          "share_churn": 0.0
+        },
+        {
+          "low": 500.0,
+          "high": 550.0,
+          "n_stay": 7,
+          "n_churn": 0,
+          "share_stay": 0.0036,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Distinct Called Numbers",
+      "kind": "continuous",
+      "median_stay": 24.0,
+      "median_churn": 11.0,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 10.0,
+          "n_stay": 337,
+          "n_churn": 167,
+          "share_stay": 0.1752,
+          "share_churn": 0.4678
+        },
+        {
+          "low": 10.0,
+          "high": 20.0,
+          "n_stay": 443,
+          "n_churn": 94,
+          "share_stay": 0.2304,
+          "share_churn": 0.2633
+        },
+        {
+          "low": 20.0,
+          "high": 30.0,
+          "n_stay": 423,
+          "n_churn": 61,
+          "share_stay": 0.22,
+          "share_churn": 0.1709
+        },
+        {
+          "low": 30.0,
+          "high": 40.0,
+          "n_stay": 330,
+          "n_churn": 34,
+          "share_stay": 0.1716,
+          "share_churn": 0.0952
+        },
+        {
+          "low": 40.0,
+          "high": 50.0,
+          "n_stay": 248,
+          "n_churn": 1,
+          "share_stay": 0.129,
+          "share_churn": 0.0028
+        },
+        {
+          "low": 50.0,
+          "high": 60.0,
+          "n_stay": 42,
+          "n_churn": 0,
+          "share_stay": 0.0218,
+          "share_churn": 0.0
+        },
+        {
+          "low": 60.0,
+          "high": 70.0,
+          "n_stay": 34,
+          "n_churn": 0,
+          "share_stay": 0.0177,
+          "share_churn": 0.0
+        },
+        {
+          "low": 70.0,
+          "high": 80.0,
+          "n_stay": 37,
+          "n_churn": 0,
+          "share_stay": 0.0192,
+          "share_churn": 0.0
+        },
+        {
+          "low": 80.0,
+          "high": 90.0,
+          "n_stay": 26,
+          "n_churn": 0,
+          "share_stay": 0.0135,
+          "share_churn": 0.0
+        },
+        {
+          "low": 90.0,
+          "high": 100.0,
+          "n_stay": 3,
+          "n_churn": 0,
+          "share_stay": 0.0016,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Customer Value",
+      "kind": "continuous",
+      "median_stay": 271.2,
+      "median_churn": 98.2,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 200.0,
+          "n_stay": 723,
+          "n_churn": 279,
+          "share_stay": 0.376,
+          "share_churn": 0.7815
+        },
+        {
+          "low": 200.0,
+          "high": 400.0,
+          "n_stay": 404,
+          "n_churn": 72,
+          "share_stay": 0.2101,
+          "share_churn": 0.2017
+        },
+        {
+          "low": 400.0,
+          "high": 600.0,
+          "n_stay": 93,
+          "n_churn": 3,
+          "share_stay": 0.0484,
+          "share_churn": 0.0084
+        },
+        {
+          "low": 600.0,
+          "high": 800.0,
+          "n_stay": 138,
+          "n_churn": 0,
+          "share_stay": 0.0718,
+          "share_churn": 0.0
+        },
+        {
+          "low": 800.0,
+          "high": 1000.0,
+          "n_stay": 222,
+          "n_churn": 3,
+          "share_stay": 0.1154,
+          "share_churn": 0.0084
+        },
+        {
+          "low": 1000.0,
+          "high": 1200.0,
+          "n_stay": 97,
+          "n_churn": 0,
+          "share_stay": 0.0504,
+          "share_churn": 0.0
+        },
+        {
+          "low": 1200.0,
+          "high": 1400.0,
+          "n_stay": 62,
+          "n_churn": 0,
+          "share_stay": 0.0322,
+          "share_churn": 0.0
+        },
+        {
+          "low": 1400.0,
+          "high": 1600.0,
+          "n_stay": 65,
+          "n_churn": 0,
+          "share_stay": 0.0338,
+          "share_churn": 0.0
+        },
+        {
+          "low": 1600.0,
+          "high": 1800.0,
+          "n_stay": 34,
+          "n_churn": 0,
+          "share_stay": 0.0177,
+          "share_churn": 0.0
+        },
+        {
+          "low": 1800.0,
+          "high": 2000.0,
+          "n_stay": 40,
+          "n_churn": 0,
+          "share_stay": 0.0208,
+          "share_churn": 0.0
+        },
+        {
+          "low": 2000.0,
+          "high": 2200.0,
+          "n_stay": 45,
+          "n_churn": 0,
+          "share_stay": 0.0234,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": false
+    },
+    {
+      "name": "Subscription Length",
+      "kind": "continuous",
+      "median_stay": 35.0,
+      "median_churn": 35.0,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 5.0,
+          "n_stay": 6,
+          "n_churn": 6,
+          "share_stay": 0.0031,
+          "share_churn": 0.0168
+        },
+        {
+          "low": 5.0,
+          "high": 10.0,
+          "n_stay": 28,
+          "n_churn": 25,
+          "share_stay": 0.0146,
+          "share_churn": 0.07
+        },
+        {
+          "low": 10.0,
+          "high": 15.0,
+          "n_stay": 73,
+          "n_churn": 15,
+          "share_stay": 0.038,
+          "share_churn": 0.042
+        },
+        {
+          "low": 15.0,
+          "high": 20.0,
+          "n_stay": 111,
+          "n_churn": 2,
+          "share_stay": 0.0577,
+          "share_churn": 0.0056
+        },
+        {
+          "low": 20.0,
+          "high": 25.0,
+          "n_stay": 112,
+          "n_churn": 1,
+          "share_stay": 0.0582,
+          "share_churn": 0.0028
+        },
+        {
+          "low": 25.0,
+          "high": 30.0,
+          "n_stay": 179,
+          "n_churn": 20,
+          "share_stay": 0.0931,
+          "share_churn": 0.056
+        },
+        {
+          "low": 30.0,
+          "high": 35.0,
+          "n_stay": 376,
+          "n_churn": 107,
+          "share_stay": 0.1955,
+          "share_churn": 0.2997
+        },
+        {
+          "low": 35.0,
+          "high": 40.0,
+          "n_stay": 693,
+          "n_churn": 141,
+          "share_stay": 0.3604,
+          "share_churn": 0.395
+        },
+        {
+          "low": 40.0,
+          "high": 45.0,
+          "n_stay": 317,
+          "n_churn": 40,
+          "share_stay": 0.1648,
+          "share_churn": 0.112
+        },
+        {
+          "low": 45.0,
+          "high": 50.0,
+          "n_stay": 28,
+          "n_churn": 0,
+          "share_stay": 0.0146,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": true
+    },
+    {
+      "name": "Call Failure",
+      "kind": "continuous",
+      "median_stay": 6.0,
+      "median_churn": 6.0,
+      "bins": [
+        {
+          "low": 0.0,
+          "high": 5.0,
+          "n_stay": 733,
+          "n_churn": 141,
+          "share_stay": 0.3812,
+          "share_churn": 0.395
+        },
+        {
+          "low": 5.0,
+          "high": 10.0,
+          "n_stay": 530,
+          "n_churn": 105,
+          "share_stay": 0.2756,
+          "share_churn": 0.2941
+        },
+        {
+          "low": 10.0,
+          "high": 15.0,
+          "n_stay": 346,
+          "n_churn": 47,
+          "share_stay": 0.1799,
+          "share_churn": 0.1317
+        },
+        {
+          "low": 15.0,
+          "high": 20.0,
+          "n_stay": 165,
+          "n_churn": 28,
+          "share_stay": 0.0858,
+          "share_churn": 0.0784
+        },
+        {
+          "low": 20.0,
+          "high": 25.0,
+          "n_stay": 76,
+          "n_churn": 15,
+          "share_stay": 0.0395,
+          "share_churn": 0.042
+        },
+        {
+          "low": 25.0,
+          "high": 30.0,
+          "n_stay": 46,
+          "n_churn": 14,
+          "share_stay": 0.0239,
+          "share_churn": 0.0392
+        },
+        {
+          "low": 30.0,
+          "high": 35.0,
+          "n_stay": 23,
+          "n_churn": 7,
+          "share_stay": 0.012,
+          "share_churn": 0.0196
+        },
+        {
+          "low": 35.0,
+          "high": 40.0,
+          "n_stay": 4,
+          "n_churn": 0,
+          "share_stay": 0.0021,
+          "share_churn": 0.0
+        }
+      ],
+      "used_in_model": true
+    }
+  ],
+  "target_correlations": [
+    {
+      "name": "Complains",
+      "correlation": 0.532
+    },
+    {
+      "name": "Status",
+      "correlation": 0.491
+    },
+    {
+      "name": "Call Failure",
+      "correlation": 0.0
+    },
+    {
+      "name": "Age Group",
+      "correlation": -0.012
+    },
+    {
+      "name": "Age",
+      "correlation": -0.018
+    },
+    {
+      "name": "Subscription Length",
+      "correlation": -0.035
+    },
+    {
+      "name": "Tariff Plan",
+      "correlation": -0.107
+    },
+    {
+      "name": "Charge Amount",
+      "correlation": -0.207
+    },
+    {
+      "name": "Frequency of SMS",
+      "correlation": -0.222
+    },
+    {
+      "name": "Distinct Called Numbers",
+      "correlation": -0.278
+    },
+    {
+      "name": "Customer Value",
+      "correlation": -0.291
+    },
+    {
+      "name": "Seconds of Use",
+      "correlation": -0.296
+    },
+    {
+      "name": "Frequency of use",
+      "correlation": -0.3
+    }
+  ],
+  "correlated_pairs": [
+    {
+      "a": "Age Group",
+      "b": "Age",
+      "correlation": 0.96
+    },
+    {
+      "a": "Seconds of Use",
+      "b": "Frequency of use",
+      "correlation": 0.95
+    },
+    {
+      "a": "Frequency of SMS",
+      "b": "Customer Value",
+      "correlation": 0.92
+    }
+  ]
+}
