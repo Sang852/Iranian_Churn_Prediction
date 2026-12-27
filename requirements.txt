@@ -1,0 +1,14 @@
+# Sau khi cài xong, ghim phiên bản (ví dụ pandas==x.y.z), xem bằng lệnh: pip freeze
+pandas
+scikit-learn==1.8.0
+matplotlib
+statsmodels
+joblib
+pyyaml
+jupyter
+fastapi
+uvicorn
+jinja2
+python-multipart
+pytest
+httpx

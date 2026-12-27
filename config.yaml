@@ -1,0 +1,22 @@
+# Các thiết lập dùng chung. Đường dẫn tính từ thư mục Iranian_Churn_Prediction.
+random_state: 42
+
+split:
+  train: 0.8
+  test: 0.2
+
+cv:
+  n_splits: 5
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  model: models/churn_pipeline.joblib
+  metadata: models/metadata.json
+  figures: reports/figures
+  results: reports/results
+
+# Tỷ lệ khách hàng đội chăm sóc có thể liên hệ
+capacities: [0.1, 0.2, 0.3]
+
+default_capacity: 0.2

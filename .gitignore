@@ -1,0 +1,22 @@
+# Môi trường Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dữ liệu: không đưa lên Git. raw tải từ UCI (xem data/README.md), processed tạo bằng src/data.py
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Dự đoán từng khách, tạo lại bằng src/evaluate.py
+reports/results/test_predictions.csv
+
+# Cấu hình cá nhân
+.vscode/
+.env
+
+# Ghi chú cũ
+churn-prediction.txt

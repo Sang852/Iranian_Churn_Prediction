@@ -1,0 +1,64 @@
+{
+  "model": "LogisticRegression",
+  "best_params": {
+    "model__C": 10,
+    "model__class_weight": null
+  },
+  "features": [
+    "Call Failure",
+    "Complains",
+    "Subscription Length",
+    "Charge Amount",
+    "Seconds of Use",
+    "Frequency of use",
+    "Frequency of SMS",
+    "Distinct Called Numbers",
+    "Tariff Plan",
+    "Status",
+    "Age Group"
+  ],
+  "n_train": 2280,
+  "random_state": 42,
+  "sklearn_version": "1.8.0",
+  "cv_metrics": {
+    "accuracy_mean": 0.899,
+    "accuracy_std": 0.009,
+    "pr_auc_mean": 0.762,
+    "pr_auc_std": 0.02,
+    "roc_auc_mean": 0.935,
+    "roc_auc_std": 0.009,
+    "recall_mean": 0.482,
+    "recall_std": 0.038,
+    "precision_mean": 0.79,
+    "precision_std": 0.047,
+    "f1_mean": 0.598,
+    "f1_std": 0.038
+  },
+  "thresholds": [
+    {
+      "capacity": 0.1,
+      "threshold": 0.491,
+      "n_flagged": 228,
+      "n_caught": 177,
+      "recall": 0.496,
+      "precision": 0.776
+    },
+    {
+      "capacity": 0.2,
+      "threshold": 0.295,
+      "n_flagged": 456,
+      "n_caught": 276,
+      "recall": 0.773,
+      "precision": 0.605
+    },
+    {
+      "capacity": 0.3,
+      "threshold": 0.137,
+      "n_flagged": 684,
+      "n_caught": 319,
+      "recall": 0.894,
+      "precision": 0.466
+    }
+  ],
+  "default_capacity": 0.2
+}

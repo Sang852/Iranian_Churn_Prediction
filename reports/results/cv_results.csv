@@ -1,0 +1,4 @@
+model,accuracy_mean,accuracy_std,pr_auc_mean,pr_auc_std,roc_auc_mean,roc_auc_std,recall_mean,recall_std,precision_mean,precision_std,f1_mean,f1_std
+baseline_churn_rate,0.843,0.001,0.157,0.001,0.5,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+baseline_logistic,0.898,0.007,0.758,0.02,0.935,0.007,0.473,0.036,0.793,0.035,0.592,0.035
+Logistic_class_weight,0.843,0.01,0.751,0.022,0.935,0.006,0.871,0.045,0.499,0.018,0.634,0.021
