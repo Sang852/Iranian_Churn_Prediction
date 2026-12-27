@@ -1,0 +1,2 @@
+n_test,churn_rate,pr_auc,roc_auc,brier
+570,0.156,0.765,0.928,0.068
