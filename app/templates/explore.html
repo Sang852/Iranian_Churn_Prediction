@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Khám phá dữ liệu{% endblock %}
+
+{# Một hình từ notebook, kèm điều quan sát được và quyết định. #}
+{% macro finding(file, title, alt, decision) %}
+<section class="finding">
+  <h2>{{ title }}</h2>
+  <a href="/figures/{{ file }}" target="_blank" rel="noopener" aria-label="Mở hình cỡ lớn: {{ alt }}"><img src="/figures/{{ file }}" alt="{{ alt }}" loading="lazy"></a>
+  <div>
+    {{ caller() }}
+    <p class="decision"><b>Quyết định:</b> {{ decision }}</p>
+  </div>
+</section>
+{% endmacro %}
+
+{% block content %}
+<h1>Khách rời mạng khác gì khách ở lại?</h1>
+{% if not eda %}
+<p class="error">Chưa có tóm tắt dữ liệu. Chạy <code>python -m src.eda_summary</code> rồi tải lại trang.</p>
+{% else %}
+{% set v = eda.by_name %}
+<p class="lead">Sáu hình dưới đây lấy nguyên từ <code>notebooks/01_eda.ipynb</code>, vẽ từ {{ eda.n_customers | thousands }} khách hàng của tập train. Tập test không được dùng ở trang này. Bấm vào hình để xem cỡ lớn.</p>
+
+{% call finding("churn_rate.png", "Khách rời mạng là nhóm ít hơn nhiều", "Tỷ lệ khách ở lại và rời mạng trong train", "không dùng accuracy, chọn mô hình bằng PR-AUC.") %}
+<p>{{ eda.n_churn }} trong {{ eda.n_customers | thousands }} khách rời mạng, tức {{ eda.churn_rate | percent }}. Đoán tất cả ở lại vẫn đúng {{ (1 - eda.churn_rate) | percent }} nhưng không tìm được ai.</p>
+{% endcall %}
+
+{% call finding("churn_rate_by_group.png", "Khiếu nại và không hoạt động là hai dấu hiệu rõ nhất", "Tỷ lệ rời mạng theo khiếu nại, mức phí, nhóm tuổi, gói cước và trạng thái", "giữ cả hai biến; mã hóa one-hot cho nhóm tuổi.") %}
+<p>{{ v["Complains"].groups[1].churn_rate | percent }} khách có khiếu nại (Complains = 1) và {{ v["Status"].groups[1].churn_rate | percent }} khách không hoạt động (Status = 2) rời mạng. Theo nhóm tuổi (Age Group), tỷ lệ không tăng hay giảm đều: thấp ở nhóm 1 và 5, cao ở giữa.</p>
+{% endcall %}
+
+{% call finding("boxplot_by_churn.png", "Khách rời mạng dùng dịch vụ ít hơn", "Hộp phân bố của bảy biến liên tục, nhóm ở lại là 0 và rời mạng là 1", "giữ cả hai biến giống nhau, vì boxplot chỉ xét từng biến riêng lẻ.") %}
+<p>Trung vị tổng thời gian gọi (Seconds of Use) là {{ v["Seconds of Use"].median_churn | round | int | thousands }} giây ở nhóm rời mạng, so với {{ v["Seconds of Use"].median_stay | round | int | thousands }} giây ở nhóm ở lại. Số cuộc gọi lỗi (Call Failure) và thời gian thuê bao (Subscription Length) có trung vị bằng nhau ở hai nhóm.</p>
+{% endcall %}
+
+{% call finding("feature_distributions.png", "Các biến có thang đo rất khác nhau", "Phân phối của 13 biến đầu vào", "chuẩn hóa bằng StandardScaler, đặt trong Pipeline.") %}
+<p>Thời gian gọi lên tới hàng nghìn giây, còn khiếu nại chỉ là 0 hoặc 1. Các biến mức sử dụng lệch phải, riêng thời gian thuê bao lệch trái.</p>
+{% endcall %}
+
+{% call finding("correlation.png", "Ba cặp biến gần như trùng thông tin", "Ma trận tương quan giữa các biến đầu vào", "bỏ Age và Customer Value; giữ Seconds of Use và Frequency of use nhưng không diễn giải riêng từng hệ số.") %}
+<ul>
+  {% for pair in eda.correlated_pairs %}
+  <li>{{ pair.a }} và {{ pair.b }}: tương quan {{ pair.correlation | decimal(2) }}</li>
+  {% endfor %}
+</ul>
+{% endcall %}
+
+{% call finding("correlation_with_churn.png", "Tương quan gần 0 không có nghĩa là vô ích", "Tương quan của từng biến với việc rời mạng", "không loại biến chỉ dựa vào hình này.") %}
+<p>Complains và Status tương quan mạnh nhất với rời mạng. Age Group gần 0 dù tỷ lệ giữa các nhóm tuổi khác nhau rõ, vì tương quan chỉ đo quan hệ theo đường thẳng. Tương quan cũng không cho biết nguyên nhân.</p>
+{% endcall %}
+{% endif %}
+{% endblock %}

@@ -1,11 +1,51 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <title>Giới thiệu và phạm vi</title>
-</head>
-<body>
-  <h1>Giới thiệu và phạm vi</h1>
-  <!-- TODO: nội dung trang -->
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_ruler.html" import ruler %}
+{% block title %}Giới thiệu{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Hôm nay nên gọi cho khách hàng nào trước?</h1>
+  <p class="lead">Công cụ ước tính xác suất một thuê bao rời mạng trong ba tháng tới, từ các chỉ số sử dụng của chín tháng trước đó, rồi xếp khách vào nhóm ưu tiên liên hệ.</p>
+  <figure>
+    {{ ruler(thresholds, demo | map(attribute="churn_probability") | list) }}
+    <figcaption>Mỗi vạch là một trong {{ demo | length }} khách hàng mẫu dùng mã giả. Càng về bên phải, nguy cơ rời mạng càng cao.</figcaption>
+  </figure>
+  <a class="button" href="/predict">Chấm điểm khách hàng</a>
+</section>
+
+<section>
+  <h2>Cách đọc nhóm ưu tiên</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Nhóm</th><th>Xác suất rời mạng</th><th>Nên làm gì</th></tr></thead>
+    <tbody>
+      <tr><td><b class="tag tag-high">Cao</b></td><td>Từ {{ thresholds[2] | percent }}</td><td>Liên hệ trước tiên</td></tr>
+      <tr><td><b class="tag tag-medium">Trung bình</b></td><td>{{ thresholds[1] | percent }} đến dưới {{ thresholds[2] | percent }}</td><td>Liên hệ sau nhóm Cao</td></tr>
+      <tr><td><b class="tag tag-watch">Theo dõi</b></td><td>{{ thresholds[0] | percent }} đến dưới {{ thresholds[1] | percent }}</td><td>Liên hệ nếu còn nhân lực</td></tr>
+      <tr><td><b class="tag tag-low">Thấp</b></td><td>Dưới {{ thresholds[0] | percent }}</td><td>Chưa cần liên hệ</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">Ba ngưỡng ứng với giả định đội chăm sóc liên hệ được 10%, 20% và 30% khách hàng.</p>
+</section>
+
+<section class="split">
+  <div>
+    <h2>Dùng để</h2>
+    <ul>
+      <li>Xếp thứ tự khách hàng cần khảo sát chất lượng và hỗ trợ.</li>
+      <li>Ước lượng số khách cần liên hệ theo nhân lực hiện có.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>Không dùng để</h2>
+    <ul>
+      <li>Áp dụng giá khác nhau hoặc liên hệ quấy rầy khách hàng.</li>
+      <li>Kết luận nguyên nhân khách rời mạng.</li>
+      <li>Dự đoán khách sẽ phản hồi ưu đãi. Nguy cơ rời mạng cao không có nghĩa là giữ lại được.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Quyền riêng tư</h2>
+  <p>Dùng mã giả như KH001 thay cho tên hoặc số điện thoại. Dữ liệu nhập vào chỉ dùng để tính điểm và không được lưu lại.</p>
+</section>
+{% endblock %}

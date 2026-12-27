@@ -1,11 +1,90 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <title>Dashboard đánh giá và model card</title>
-</head>
-<body>
-  <h1>Dashboard đánh giá và model card</h1>
-  <!-- TODO: nội dung trang -->
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_ruler.html" import ruler %}
+{% block title %}Đánh giá mô hình{% endblock %}
+{% block content %}
+<h1>Đánh giá mô hình</h1>
+{% if not evaluation %}
+<p class="error">Chưa có kết quả đánh giá. Chạy <code>python -m src.evaluate</code> rồi <code>python -m src.analyze</code>.</p>
+{% else %}
+{% set m = evaluation.metrics %}{% set cv = metadata.cv_metrics %}
+<section>
+  <h2>Điểm trên test gần bằng điểm CV khi huấn luyện</h2>
+  <p>Test gồm {{ m.n_test | int }} khách hàng mô hình chưa từng thấy, {{ m.churn_rate | percent }} trong số đó rời mạng.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Chỉ số</th><th class="num">CV trên train</th><th class="num">Test</th><th>Ý nghĩa</th></tr></thead>
+    <tbody>
+      <tr><td>PR-AUC</td><td class="num">{{ cv.pr_auc_mean | decimal }} ± {{ cv.pr_auc_std | decimal }}</td><td class="num"><b>{{ m.pr_auc | decimal }}</b></td><td>Đoán theo tỷ lệ churn chỉ đạt {{ m.churn_rate | decimal }}</td></tr>
+      <tr><td>ROC-AUC</td><td class="num">{{ cv.roc_auc_mean | decimal }} ± {{ cv.roc_auc_std | decimal }}</td><td class="num"><b>{{ m.roc_auc | decimal }}</b></td><td>0,5 là đoán ngẫu nhiên, 1 là xếp hạng hoàn hảo</td></tr>
+      <tr><td>Brier</td><td class="num">Không tính</td><td class="num"><b>{{ m.brier | decimal }}</b></td><td>Sai số của xác suất, càng thấp càng tốt</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Gọi nhiều hơn thì bắt được nhiều hơn, nhưng gọi thừa cũng tăng</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Công suất giả định</th><th class="num">Ngưỡng</th><th class="num">Khách được báo</th><th>Recall trên test</th><th>Precision trên test</th></tr></thead>
+    <tbody>
+    {% for level in evaluation.levels %}
+      <tr {% if level.capacity == metadata.default_capacity %}class="chosen"{% endif %}>
+        <td>{{ "%.0f" | format(level.capacity * 100) }}% khách hàng{% if level.capacity == metadata.default_capacity %} (đang dùng){% endif %}</td>
+        <td class="num">{{ level.threshold_cv | decimal }}</td>
+        <td class="num">{{ level.n_flagged_test }}</td>
+        <td><span class="bar"><i style="width: {{ level.recall_test * 100 }}%"></i></span> {{ level.recall_test | percent }}</td>
+        <td><span class="bar"><i style="width: {{ level.precision_test * 100 }}%"></i></span> {{ level.precision_test | percent }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="note">Recall: tỷ lệ khách rời mạng được phát hiện. Precision: tỷ lệ khách được báo thật sự rời mạng.</p>
+</section>
+
+<section>
+  <h2>Mô hình yếu nhất với khách rời đi mà không khiếu nại</h2>
+  <div class="table-scroll"><table>
+    <thead><tr><th>Khách rời mạng trong test</th><th class="num">Số khách</th><th class="num">Bị bỏ sót</th><th>Recall</th></tr></thead>
+    <tbody>
+    {% for row in evaluation.complains | sort(attribute="Complains", reverse=True) %}
+      <tr><td>{{ "Có khiếu nại" if row.Complains == 1 else "Không khiếu nại" }}</td><td class="num">{{ row.n_churn }}</td><td class="num">{{ row.n_missed }}</td><td><span class="bar"><i style="width: {{ row.recall * 100 }}%"></i></span> {{ row.recall | percent }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+<section class="split">
+  <figure><img src="/figures/confusion_matrix.png" alt="Ma trận nhầm lẫn trên tập test"><figcaption>Ma trận nhầm lẫn trên test ở ngưỡng đang dùng.</figcaption></figure>
+  <figure><img src="/figures/calibration.png" alt="Đường calibration trên tập test"><figcaption>Đường xanh càng sát đường chéo, xác suất càng đáng tin.</figcaption></figure>
+</section>
+{% endif %}
+
+<section>
+  <h2>10 khách hàng nguy cơ cao nhất trong dữ liệu mẫu</h2>
+  {{ ruler(thresholds, demo | map(attribute="churn_probability") | list) }}
+  <div class="table-scroll"><table>
+    <thead><tr><th>Mã khách hàng</th><th class="num">Xác suất</th><th>Nhóm</th><th>Liên hệ</th></tr></thead>
+    <tbody>
+    {% for item in demo %}
+      <tr><td>{{ item.customer_code }}</td><td class="num">{{ item.churn_probability | percent }}</td><td><b class="tag tag-{{ {"Cao": "high", "Trung bình": "medium", "Theo dõi": "watch", "Thấp": "low"}[item.priority] }}">{{ item.priority }}</b></td><td>{{ "Có" if item.should_contact else "Không" }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  <p class="note">Khách hàng mẫu do máy sinh, dùng mã giả, không ứng với người thật.</p>
+</section>
+
+<section>
+  <h2>Model card</h2>
+  <dl class="card">
+    <dt>Mô hình</dt><dd>Hồi quy logistic, C = {{ metadata.best_params.model__C }}, không dùng class_weight. scikit-learn {{ metadata.sklearn_version }}.</dd>
+    <dt>Dữ liệu huấn luyện</dt><dd>{{ metadata.n_train }} khách hàng từ Iranian Churn Dataset, sau khi loại dòng trùng.</dd>
+    <dt>Đầu vào</dt><dd>{{ metadata.features | length }} biến: {{ metadata.features | join(", ") }}.</dd>
+    <dt>Mục đích</dt><dd>Xếp thứ tự ưu tiên liên hệ hỗ trợ. Không dùng để định giá khác nhau hoặc quấy rầy khách hàng.</dd>
+    <dt>Giới hạn</dt><dd>
+      <ul>
+        <li>Dữ liệu từ một nhà mạng tại Iran, chưa kiểm chứng với nhà mạng khác hoặc thời điểm khác.</li>
+        <li>Giá trị ngoài khoảng đã học cho kết quả kém tin cậy, ứng dụng sẽ cảnh báo.</li>
+        <li>Hệ số thể hiện mối liên hệ, không phải nguyên nhân.</li>
+        <li>Nguy cơ rời mạng cao không có nghĩa khách sẽ phản hồi ưu đãi.</li>
+      </ul></dd>
+  </dl>
+</section>
+{% endblock %}

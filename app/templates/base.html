@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% endblock %} - Dự đoán khách hàng viễn thông rời mạng</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung chính</a>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/">Dự đoán khách hàng viễn thông rời mạng</a>
+      <nav aria-label="Điều hướng chính">
+        {% for href, label in [("/", "Giới thiệu"), ("/explore", "Khám phá dữ liệu"), ("/predict", "Chấm điểm"), ("/dashboard", "Đánh giá mô hình")] %}
+        <a href="{{ href }}" {% if request.url.path == href %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="wrap">
+    Project 15, môn Học máy cơ bản. Dữ liệu: Iranian Churn Dataset, UCI Machine Learning Repository (CC BY 4.0).
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

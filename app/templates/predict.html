@@ -1,11 +1,103 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="utf-8">
-  <title>Dự đoán nguy cơ rời mạng</title>
-</head>
-<body>
-  <h1>Dự đoán nguy cơ rời mạng</h1>
-  <!-- TODO: nội dung trang -->
-</body>
-</html>
+{% extends "base.html" %}
+{% from "_ruler.html" import ruler %}
+{% block title %}Chấm điểm{% endblock %}
+
+{% macro number(name, label, unit) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }} <span class="unit">({{ unit }})</span></label>
+  <input type="number" id="{{ name }}" name="{{ name }}" step="1" min="0" inputmode="numeric" aria-describedby="{{ name }}-hint {{ name }}-error">
+  <small id="{{ name }}-hint">Mô hình đã học: {{ ranges[name][0] }} đến {{ ranges[name][1] }}</small>
+  <small class="error" id="{{ name }}-error"></small>
+</div>
+{% endmacro %}
+
+{% macro choice(name, label, options) %}
+<div class="field">
+  <label for="{{ name }}">{{ label }}</label>
+  <select id="{{ name }}" name="{{ name }}" aria-describedby="{{ name }}-error">
+    <option value="">Chọn</option>
+    {% for value, text in options %}<option value="{{ value }}">{{ text }}</option>{% endfor %}
+  </select>
+  <small class="error" id="{{ name }}-error"></small>
+</div>
+{% endmacro %}
+
+{% block content %}
+<h1>Chấm điểm khách hàng</h1>
+<div class="switch" role="group" aria-label="Cách nhập dữ liệu">
+  <button type="button" data-panel="form-panel" aria-pressed="true">Nhập một khách hàng</button>
+  <button type="button" data-panel="csv-panel" aria-pressed="false">Tải tệp CSV</button>
+</div>
+
+<section id="form-panel" class="workbench">
+  <form id="customer-form" novalidate>
+    <fieldset>
+      <legend>Thuê bao</legend>
+      <div class="field">
+        <label for="customer_code">Mã khách hàng</label>
+        <input id="customer_code" name="customer_code" autocomplete="off" placeholder="KH001" aria-describedby="customer_code-hint customer_code-error">
+        <small id="customer_code-hint">Mã giả, không nhập tên hay số điện thoại</small>
+        <small class="error" id="customer_code-error"></small>
+      </div>
+      {{ number("subscription_length", "Thời gian thuê bao", "tháng") }}
+      {{ choice("age_group", "Nhóm tuổi", [(1, "1 (trẻ nhất)"), (2, "2"), (3, "3"), (4, "4"), (5, "5 (lớn nhất)")]) }}
+      {{ choice("tariff_plan", "Gói cước", [(1, "Trả trước"), (2, "Hợp đồng")]) }}
+      {{ choice("status", "Trạng thái", [(1, "Hoạt động"), (2, "Không hoạt động")]) }}
+      {{ choice("charge_amount", "Mức phí (0 thấp nhất, 10 cao nhất)", [(0, "0"), (1, "1"), (2, "2"), (3, "3"), (4, "4"), (5, "5"), (6, "6"), (7, "7"), (8, "8"), (9, "9"), (10, "10")]) }}
+    </fieldset>
+    <fieldset>
+      <legend>Sử dụng trong 9 tháng</legend>
+      {{ number("frequency_of_use", "Số cuộc gọi", "cuộc") }}
+      {{ number("seconds_of_use", "Tổng thời gian gọi", "giây") }}
+      {{ number("distinct_called_numbers", "Số thuê bao khác nhau đã gọi", "số") }}
+      {{ number("frequency_of_sms", "Số tin nhắn", "tin") }}
+      {{ number("call_failure", "Số cuộc gọi lỗi", "cuộc") }}
+      {{ choice("complains", "Có khiếu nại", [(0, "Không"), (1, "Có")]) }}
+    </fieldset>
+    <div class="actions">
+      <button class="button" type="submit">Chấm điểm</button>
+      <button class="button-quiet" type="button" id="example-no-complaint">Ví dụ: không khiếu nại</button>
+      <button class="button-quiet" type="button" id="example-complaint">Ví dụ: có khiếu nại</button>
+    </div>
+    <p class="note">Hai ví dụ là một khách trung bình của tập train, chỉ khác nhau ở khiếu nại.</p>
+  </form>
+
+  <aside class="result" aria-live="polite">
+    <div id="form-empty"><h2>Kết quả</h2><p>Nhập đủ thông tin rồi bấm Chấm điểm. Bạn cũng có thể bấm một trong hai nút ví dụ để điền sẵn.</p></div>
+    <div id="form-result" hidden>
+      <h2 id="result-title"></h2>
+      <p class="score" id="result-score"></p>
+      <p id="result-advice"></p>
+      {{ ruler(thresholds, id="form-ruler") }}
+      <ul class="warnings" id="result-warnings"></ul>
+      <p class="note">Đây là xác suất ước tính, không phải kết luận chắc chắn.</p>
+    </div>
+    <p class="error" id="form-message"></p>
+  </aside>
+</section>
+
+<section id="csv-panel" hidden>
+  <p>Tệp cần 11 cột có tên như bộ dữ liệu gốc (ví dụ Call Failure, Complains). Cột <code>customer_code</code> là tùy chọn. Tối đa 1.000 dòng mỗi lần.</p>
+  <div class="actions">
+    <label class="button" for="csv-file">Chọn tệp CSV</label>
+    <input class="visually-hidden" type="file" id="csv-file" accept=".csv,text/csv">
+    <button class="button-quiet" type="button" id="use-demo">Dùng dữ liệu mẫu</button>
+    <a href="/demo/customers.csv" download>Tải tệp mẫu</a>
+  </div>
+  <div aria-live="polite">
+    <p id="csv-message"></p>
+    <ul class="warnings" id="csv-notes"></ul>
+  </div>
+  <div id="csv-errors" hidden>
+    <h2>Các dòng cần sửa</h2>
+    <div class="table-scroll"><table><thead><tr><th>Dòng trong tệp</th><th>Cột</th><th>Vấn đề</th></tr></thead><tbody></tbody></table></div>
+  </div>
+  <div id="csv-result" hidden>
+    <h2 id="csv-summary"></h2>
+    {{ ruler(thresholds, id="csv-ruler") }}
+    <div class="actions"><button class="button-quiet" type="button" id="download-result">Tải kết quả (CSV)</button></div>
+    <div class="table-scroll"><table><thead><tr><th>Mã khách hàng</th><th class="num">Xác suất</th><th>Nhóm</th><th>Liên hệ</th><th>Cảnh báo</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="/static/predict.js"></script>{% endblock %}

@@ -1,0 +1,18 @@
+{# Thước nguy cơ: bốn vùng theo ba ngưỡng, mỗi vạch là một khách hàng. #}
+{% macro ruler(thresholds, probabilities=[], id="") %}
+{% set stops = [0] + thresholds + [1] %}
+<div class="ruler" {% if id %}id="{{ id }}" {% endif %}>
+  <div class="ruler-track">
+    {% for zone, label in [("low", "Thấp"), ("watch", "Theo dõi"), ("medium", "Trung bình"), ("high", "Cao")] %}
+    <div class="zone zone-{{ zone }}" style="width: {{ (stops[loop.index] - stops[loop.index0]) * 100 }}%"><span>{{
+        label }}</span></div>
+    {% endfor %}
+    <div class="ticks" aria-hidden="true">
+      {% for p in probabilities %}<i style="left: {{ p * 100 }}%"></i>{% endfor %}
+    </div>
+  </div>
+  <div class="ruler-scale" aria-hidden="true">
+    {% for t in stops %}<span style="left: {{ t * 100 }}%">{{ "%.0f" | format(t * 100) }}%</span>{% endfor %}
+  </div>
+</div>
+{% endmacro %}
