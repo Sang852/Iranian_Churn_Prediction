@@ -9,7 +9,14 @@ from app.schemas import FIELD_TO_COLUMN, Customer
 ROOT = Path(__file__).resolve().parent.parent
 RESULTS_DIR = ROOT / "reports" / "results"
 EDA_FILE = RESULTS_DIR / "eda_summary.json"
-DEMO_FILE = ROOT / "data" / "demo" / "demo_customers.csv"
+DEMO_DIR = ROOT / "data" / "demo"
+DEMO_FILE = DEMO_DIR / "demo_customers.csv"
+# Tên trên đường dẫn /demo/<tên>.csv -> tệp trong data/demo
+DEMO_FILES = {
+    "customers": DEMO_FILE,
+    "cases": DEMO_DIR / "demo_cases.csv",
+    "errors": DEMO_DIR / "demo_errors.csv",
+}
 
 
 def load_demo_scores(predictor):

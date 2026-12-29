@@ -212,6 +212,7 @@ function readCustomers(text) {
 }
 
 async function scoreCsv(text) {
+  byId("case-notes").hidden = true;
   byId("csv-result").hidden = true;
   byId("csv-errors").hidden = true;
   byId("csv-message").className = "";
@@ -263,13 +264,19 @@ byId("csv-file").addEventListener("change", async (event) => {
   event.target.value = "";
 });
 
-byId("use-demo").addEventListener("click", async () => {
-  try {
-    scoreCsv(await (await fetch("/demo/customers.csv")).text());
-  } catch {
-    byId("csv-message").className = "error";
-    byId("csv-message").textContent = "Không tải được dữ liệu mẫu. Kiểm tra uvicorn còn chạy rồi thử lại.";
-  }
+// Ba nút dữ liệu mẫu: data-demo là tên tệp trên máy chủ
+document.querySelectorAll("[data-demo]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    try {
+      const response = await fetch(`/demo/${button.dataset.demo}.csv`);
+      if (!response.ok) throw new Error();
+      await scoreCsv(await response.text());
+      byId("case-notes").hidden = button.dataset.demo !== "cases";
+    } catch {
+      byId("csv-message").className = "error";
+      byId("csv-message").textContent = "Không tải được dữ liệu mẫu. Kiểm tra uvicorn còn chạy rồi thử lại.";
+    }
+  });
 });
 
 byId("download-result").addEventListener("click", () => {

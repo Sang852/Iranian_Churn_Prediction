@@ -8,7 +8,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
-from app.dashboard import DEMO_FILE, load_demo_scores, load_eda, load_evaluation
+from app.dashboard import DEMO_FILES, load_demo_scores, load_eda, load_evaluation
 from app.predictor import ChurnPredictor
 from app.schemas import TRAINING_RANGES, ScoreRequest, ScoreResponse
 
@@ -147,7 +147,10 @@ def dashboard_page(request: Request):
         demo=load_demo_scores(predictor)[:10])
 
 
-@app.get("/demo/customers.csv", include_in_schema=False)
-def demo_csv():
-    """Tệp CSV mẫu, dùng mã giả."""
-    return FileResponse(DEMO_FILE, media_type="text/csv", filename="demo_customers.csv")
+@app.get("/demo/{name}.csv", include_in_schema=False)
+def demo_csv(name: str):
+    """Các tệp CSV mẫu, dùng mã giả."""
+    if name not in DEMO_FILES:
+        raise HTTPException(404, "Không có tệp mẫu này")
+    file = DEMO_FILES[name]
+    return FileResponse(file, media_type="text/csv", filename=file.name)

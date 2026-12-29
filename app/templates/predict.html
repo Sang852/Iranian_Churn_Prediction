@@ -81,9 +81,25 @@
   <div class="actions">
     <label class="button" for="csv-file">Chọn tệp CSV</label>
     <input class="visually-hidden" type="file" id="csv-file" accept=".csv,text/csv">
-    <button class="button-quiet" type="button" id="use-demo">Dùng dữ liệu mẫu</button>
+    <button class="button-quiet" type="button" data-demo="customers">Dùng dữ liệu mẫu</button>
+    <button class="button-quiet" type="button" data-demo="cases">9 trường hợp demo</button>
+    <button class="button-quiet" type="button" data-demo="errors">Mẫu có lỗi</button>
     <a href="/demo/customers.csv" download>Tải tệp mẫu</a>
   </div>
+  <details id="case-notes" hidden>
+    <summary>9 trường hợp demo là những khách nào?</summary>
+    <ul>
+      <li>KH001: khách trung bình, không khiếu nại</li>
+      <li>KH002: giống KH001 nhưng có khiếu nại</li>
+      <li>KH003: gọi nhiều</li>
+      <li>KH004: dùng ít</li>
+      <li>KH005: dùng rất ít và không hoạt động</li>
+      <li>KH006: có khiếu nại và không hoạt động</li>
+      <li>KH007: khách trong tập test, thực tế đã rời mạng (mô hình bỏ sót)</li>
+      <li>KH008: khách trong tập test, thực tế ở lại (mô hình báo nhầm)</li>
+      <li>KH009: thời gian gọi 50.000 giây, vượt khoảng đã học</li>
+    </ul>
+  </details>
   <div aria-live="polite">
     <p id="csv-message"></p>
     <ul class="warnings" id="csv-notes"></ul>

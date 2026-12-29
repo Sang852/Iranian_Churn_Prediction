@@ -7,6 +7,8 @@ import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.metrics import (
+    average_precision_score, precision_recall_curve, roc_auc_score, roc_curve)
 
 
 def get_coefficients(pipeline):
@@ -30,6 +32,44 @@ def summarize_errors(df, group_col):
     )
     summary["recall"] = 1 - summary["n_missed"] / summary["n_churn"]
     return summary.round(3)
+
+
+def plot_pr_roc(df):
+    """Vẽ đường Precision-Recall và ROC trên test, đánh dấu ngưỡng đang dùng."""
+    y, proba, flagged = df["Churn"], df["probability"], df["prediction"] == 1
+    churn_rate = y.mean()
+    recall_at = flagged[y == 1].mean()          # khách rời mạng được báo
+    precision_at = y[flagged].mean()            # khách được báo thật sự rời mạng
+    false_alarm_at = flagged[y == 0].mean()     # khách ở lại bị báo nhầm
+
+    fig, (ax_pr, ax_roc) = plt.subplots(1, 2, figsize=(11, 4.8))
+
+    precision, recall, _ = precision_recall_curve(y, proba)
+    ax_pr.step(recall, precision, where="post",
+               label=f"Mô hình (PR-AUC = {average_precision_score(y, proba):.3f})")
+    ax_pr.axhline(churn_rate, color="gray", linestyle="--",
+                  label=f"Đoán ngẫu nhiên ({churn_rate:.3f})")
+    ax_pr.scatter(recall_at, precision_at, color="tomato", zorder=3, label="Ngưỡng đang dùng")
+    ax_pr.set(title="Đường Precision-Recall trên test", xlabel="Recall", ylabel="Precision")
+    ax_pr.legend(loc="lower left", bbox_to_anchor=(0, 0.2))
+
+    fpr, tpr, _ = roc_curve(y, proba)
+    ax_roc.plot(fpr, tpr, label=f"Mô hình (ROC-AUC = {roc_auc_score(y, proba):.3f})")
+    ax_roc.plot([0, 1], [0, 1], color="gray", linestyle="--", label="Đoán ngẫu nhiên (0.5)")
+    ax_roc.scatter(false_alarm_at, recall_at, color="tomato", zorder=3, label="Ngưỡng đang dùng")
+    ax_roc.set(title="Đường ROC trên test",
+               xlabel="Tỷ lệ khách ở lại bị báo nhầm", ylabel="Recall")
+    ax_roc.legend(loc="lower right")
+
+    for ax in (ax_pr, ax_roc):
+        ax.set_xlim(-0.02, 1.02)
+        ax.set_ylim(0, 1.05)
+        ax.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig("reports/figures/pr_roc_curves.png", dpi=150, bbox_inches="tight")
+    plt.close()
+    print(f"Tại ngưỡng đang dùng: recall {recall_at:.3f}, "
+          f"precision {precision_at:.3f}, báo nhầm {false_alarm_at:.3f}")
 
 
 def main():
@@ -73,6 +113,9 @@ def main():
     comparison.columns = ["caught", "missed"]
     print(f"\nKhách churn bắt được và bị bỏ sót (trung bình):\n{comparison}")
     comparison.to_csv("reports/results/missed_vs_caught.csv")
+
+    # 4. Đường Precision-Recall và ROC, vẽ từ dự đoán đã lưu
+    plot_pr_roc(df)
 
 
 if __name__ == "__main__":

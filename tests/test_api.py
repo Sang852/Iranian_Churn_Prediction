@@ -78,9 +78,15 @@ def test_model_info(client):
     assert "thresholds" in response.json()
 
 
-@pytest.mark.parametrize("path", ["/", "/explore", "/predict", "/dashboard", "/demo/customers.csv"])
+@pytest.mark.parametrize("path", ["/", "/explore", "/predict", "/dashboard"])
 def test_pages_load(client, path):
     assert client.get(path).status_code == 200
+
+
+def test_demo_files_load(client):
+    for name in ["customers", "cases", "errors"]:
+        assert client.get(f"/demo/{name}.csv").status_code == 200
+    assert client.get("/demo/khong_co.csv").status_code == 404
 
 
 def test_every_figure_on_pages_exists(client):

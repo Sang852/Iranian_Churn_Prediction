@@ -1,0 +1,10 @@
+customer_code,Call Failure,Complains,Subscription Length,Charge Amount,Seconds of Use,Frequency of use,Frequency of SMS,Distinct Called Numbers,Age Group,Tariff Plan,Status
+KH001,6,0,35,0,3068,55,22,21,3,1,1
+KH002,6,1,35,0,3068,55,22,21,3,1,1
+KH003,6,0,35,0,7000,120,22,21,3,1,1
+KH004,6,0,35,0,1500,25,10,10,3,1,1
+KH005,6,0,35,0,1000,20,5,8,3,1,2
+KH006,6,1,35,0,3068,55,22,21,3,1,2
+KH007,10,0,39,1,5513,98,27,23,2,1,1
+KH008,9,1,38,0,2238,54,8,17,3,1,2
+KH009,6,0,35,0,50000,55,22,21,3,1,1
